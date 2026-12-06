@@ -32,6 +32,7 @@ source checksum is recorded separately as `expense_operations_verification` in t
 | `invoices delete` | DELETE | `/v1/{organizationId}/invoices/{guid}` | TimestampObject |
 | `invoices book` | POST | `/v1/{organizationId}/invoices/{guid}/book` | BookModel |
 | `invoices send` | POST | `/v1/{organizationId}/invoices/{guid}/email` | ApiMailoutModel |
+| `manual-vouchers get` | GET | `/v1/{organizationId}/vouchers/manuel/{guid}` | None; returns `ManuelVoucherReadModel` |
 | `purchase-vouchers create` | POST | `/v1.2/{organizationId}/vouchers/purchase` | PurchaseVoucherCreateModelV2 |
 | `purchase-vouchers get` | GET | `/v1/{organizationId}/vouchers/purchase/{guid}` | None |
 | `purchase-vouchers update` | PUT | `/v1.1/{organizationId}/vouchers/purchase/{guid}` | PurchaseVoucherUpdateModel |

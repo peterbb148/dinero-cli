@@ -120,7 +120,7 @@ For each new command:
 
 The checker exercises redirected human/JSON output with normal and forced-colour settings.
 Its adversarial tests prove that missing `--json`, noise/ANSI, wrong streams/status,
-changed payloads and unregistered commands fail. Today the CLI has **46 data commands**, including resource reads and mutations;
+changed payloads and unregistered commands fail. Today the CLI has **47 data commands**, including resource reads and mutations;
 help/version and Typer completion remain control surfaces. Completion callbacks run with shell
 lookup/installation mocked. These tests do not prove visual quality, every possible secret
 path, API fidelity or safe bookkeeping. The constitution maps those remaining obligations
@@ -175,7 +175,7 @@ Follow the [installation](docs/installation.md), [OAuth/headless](docs/authentic
 
 Discover commands with `dinero --help`, then `dinero <resource> --help`. The groups are
 `organizations`, `contacts`, `products`, `entries`, `accounts`, `accounting-years`, `vat-types`,
-`files`, `invoices` and `purchase-vouchers`. Operations differ by resource; there is no invented
+`manual-vouchers`, `files`, `invoices` and `purchase-vouchers`. Operations differ by resource; there is no invented
 purchase-voucher list. See [resource usage](docs/resources.md) for payloads and filters.
 
 After [installing a binary](docs/installation.md), choose one documented login method:

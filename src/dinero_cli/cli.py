@@ -20,6 +20,7 @@ from dinero_cli.commands.contacts import app as contacts_app
 from dinero_cli.commands.entries import app as entries_app
 from dinero_cli.commands.files import app as files_app
 from dinero_cli.commands.invoices import app as invoices_app
+from dinero_cli.commands.manual_vouchers import app as manual_vouchers_app
 from dinero_cli.commands.organizations import app as organizations_app
 from dinero_cli.commands.products import app as products_app
 from dinero_cli.commands.purchase_vouchers import app as purchase_vouchers_app
@@ -124,6 +125,7 @@ app.add_typer(api_app, name="api")
 app.add_typer(organizations_app, name="organizations")
 app.add_typer(contacts_app, name="contacts")
 app.add_typer(invoices_app, name="invoices")
+app.add_typer(manual_vouchers_app, name="manual-vouchers")
 app.add_typer(purchase_vouchers_app, name="purchase-vouchers")
 app.add_typer(products_app, name="products")
 app.add_typer(entries_app, name="entries")

@@ -277,3 +277,40 @@ def test_convenience_options_merge_with_nested_json(wire, group, verb):
     result = runner.invoke(app, args, input=json.dumps(body, ensure_ascii=False))
     assert result.exit_code == 0, result.stderr
     assert json.loads(calls[0].content) == expected
+
+
+MANUAL = {"VoucherNumber": 276, "Lines": [{"Amount": 125}], "FutureField": {"value": None}}
+
+
+@pytest.mark.parametrize("wire", [(200, MANUAL)], indirect=True)
+@pytest.mark.parametrize("override", [False, True])
+def test_read_manual_voucher(wire, override):
+    runner, calls = wire
+    assert runner.invoke(app, ["config", "set", "organization", "123"]).exit_code == 0
+    args = ["manual-vouchers", "get", GUID, "--json"]
+    org = "456" if override else "123"
+    if override:
+        args += ["--organization", org]
+    result = runner.invoke(app, args)
+    assert result.exit_code == 0 and json.loads(result.stdout) == MANUAL
+    (request,) = calls
+    assert request.method == "GET" and request.content == b""
+    assert request.url.raw_path == f"/v1/{org}/vouchers/manuel/{GUID}".encode()
+    saved = runner.invoke(app, ["config", "get", "organization", "--json"])
+    assert json.loads(saved.stdout) == {"organization": "123"}
+
+
+@pytest.mark.parametrize("wire", [(404, {"Message": "Voucher missing"})], indirect=True)
+def test_missing_manual_voucher(wire):
+    runner, calls = wire
+    result = runner.invoke(app, arguments("manual-vouchers", "get"))
+    assert result.exit_code == 4 and result.stdout == ""
+    assert json.loads(result.stderr)["status"] == 404 and len(calls) == 1
+
+
+def test_manual_voucher_number_rejected_before_request(wire):
+    runner, calls = wire
+    result = runner.invoke(
+        app, ["manual-vouchers", "get", "276", "--organization", "123", "--json"]
+    )
+    assert result.exit_code == 2 and result.stdout == "" and not calls
