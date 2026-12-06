@@ -29,6 +29,7 @@ def resource_cases() -> list[Case]:
     cases: list[Case] = [(["organizations", "list"], "GET", "/v1/organizations", None)]
     cases.extend(
         [
+            (["manual-vouchers", "get", GUID], "GET", f"/v1/456/vouchers/manuel/{GUID}", None),
             (["files", "download", FILE_ID], "GET", f"/v1/456/files/{FILE_ID}", None),
             (
                 ["purchase-vouchers", "get-by-file", FILE_ID],

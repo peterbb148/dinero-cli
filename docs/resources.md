@@ -45,6 +45,15 @@ for command verification.
 Agents must use these dedicated commands. If a required operation is not implemented, add it
 through the issue/PR workflow before agent use; do not use the raw escape hatch or direct HTTP.
 
+## Read a manual voucher
+
+Use the manual voucher’s own UUID in place of GUID. The voucher number and the attached file ID
+identify different things. The response includes all fields returned by Dinero.
+
+```sh
+dinero manual-vouchers get GUID --organization 123 --json
+```
+
 ## Accounting reads
 
 ```sh

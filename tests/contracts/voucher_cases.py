@@ -115,6 +115,7 @@ def voucher_contract(group, verb):
 CONTRACTS = {}
 for group, verbs in [
     ("invoices", ["list", "get", "create", "update", "delete", "book", "send"]),
+    ("manual-vouchers", ["get"]),
     ("purchase-vouchers", ["get", "create", "update", "delete", "book"]),
 ]:
     CONTRACTS[(group,)] = Contract(

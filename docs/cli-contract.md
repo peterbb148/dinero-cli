@@ -13,6 +13,9 @@ selected through `--organization ID` or saved configuration. Organizations list 
 config/auth operations do not require a selected organization. Missing context fails before
 an API request. No fuzzy organization selection or automatic selection of the first account.
 
+The read-only command `manual-vouchers get GUID` takes the manual voucher UUID and returns
+the complete voucher, including its lines and any additional response fields.
+
 Setting precedence is: explicit command option > corresponding `DINERO_*` environment
 variable > saved config > built-in default. Unset values do not override lower layers; an
 explicit empty/invalid value is an error, not a fallback. For organization this is

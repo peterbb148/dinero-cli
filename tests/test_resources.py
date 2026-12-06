@@ -44,10 +44,13 @@ PRODUCT_ARGS = [
 
 
 @pytest.fixture
-def wire(monkeypatch, tmp_path):
+def wire(monkeypatch, tmp_path, request):
     monkeypatch.setenv("DINERO_CONFIG_DIR", str(tmp_path))
     for key in Settings.model_fields:
         monkeypatch.delenv("DINERO_" + key.upper(), raising=False)
+    status, response = getattr(
+        request, "param", (200, {"Items": [{"Name": "Æble"}], "Next": "preserved"})
+    )
     calls = []
 
     class Auth:
@@ -56,7 +59,7 @@ def wire(monkeypatch, tmp_path):
 
     def respond(request):
         calls.append(request)
-        return httpx.Response(200, json={"Items": [{"Name": "Æble"}], "Next": "preserved"})
+        return httpx.Response(status, json=response)
 
     monkeypatch.setattr(
         resources,

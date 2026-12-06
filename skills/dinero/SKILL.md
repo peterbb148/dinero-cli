@@ -26,6 +26,7 @@ The current CLI has:
 - `accounting-years list` and `vat-types list`: accounting lookup data.
 - `files list/download`: one page of document metadata or original bytes to a new local file.
 - `invoices list|get|create|update|delete|book|send`: explicit invoice operations.
+- `manual-vouchers get GUID`: read the complete manual voucher using its own UUID. A voucher number or attached file ID identifies something different.
 - `purchase-vouchers get|get-by-file|similar|create|update|delete|book`: purchase reads and explicit mutations.
 
 Agents must use dedicated resource commands. Do not use `dinero api`, curl, handwritten HTTP

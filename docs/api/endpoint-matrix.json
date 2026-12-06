@@ -732,6 +732,18 @@
       "organization": true,
       "path": "/v1/{organizationId}/vouchers/purchase/similar",
       "response": "SimilarPurchaseVoucherReadModel"
+    },
+    {
+      "command": "manual-vouchers get",
+      "method": "GET",
+      "path": "/v1/{organizationId}/vouchers/manuel/{guid}",
+      "path_arguments": [
+        "guid"
+      ],
+      "organization": true,
+      "query": [],
+      "request_schema": null,
+      "response_schema": "ManuelVoucherReadModel"
     }
   ],
   "request_summaries": {
@@ -972,5 +984,12 @@
       "purchase-vouchers similar"
     ],
     "verified_at": "2026-10-11"
+  },
+  "manual_voucher_verification": {
+    "source_sha256": "5d5eb4939692e6cd29a40b9948361d2160bea152efd6784535e668576fabbea2",
+    "commands": [
+      "manual-vouchers get"
+    ],
+    "verified_at": "2026-12-06"
   }
 }
